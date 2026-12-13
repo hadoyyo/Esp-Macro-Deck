@@ -1,4 +1,4 @@
-# <img width="36" align="center" src="./pc/deck/static/icon.svg" alt=""/> Esp-Macro-Deck (EMD)
+# <img width="36" align="absbottom" src="./pc/deck/static/icon.svg" alt=""/> Esp-Macro-Deck (EMD)
 
 ## Table of Contents
 - 🚀 [Project Overview](#project-overview)
@@ -123,7 +123,7 @@ Data is sent in frames with a checksum, and every tile has to be confirmed by th
 
 Two wires go to each of the pins 18 and 23, and also to 3.3V when LED is connected there. On a breadboard, put both in the same row.
 
-![Wiring diagram with LED connected to 3.3V](./img/wiring.webp)
+<img src="./img/wiring.webp" width="60%" alt="Wiring diagram with LED connected to 3.3V"/>
 
 > [!NOTE]  
 > The diagrams show an ESP32-WROOM-32 board. On a WROVER board the pins may be in other places, so follow the pin labels, not their position.
@@ -250,7 +250,7 @@ With the LED pin connected to 3.3V the idle screen turns black, but the backligh
 pin 32 ──[ 1 kΩ ]── LED
 ```
 
-![Wiring diagram with LED connected to pin 32 through a 1 kΩ resistor](./img/wiring-backlight.webp)
+<img src="./img/wiring-backlight.webp" width="60%" alt="Wiring diagram with LED connected to pin 32 through a 1 kΩ resistor"/>
 
 Leave the resistor in place. It does not change the brightness, and it limits the current to about 3 mA, so the pin stays safe even if the test was read wrongly.
 
@@ -314,4 +314,4 @@ The messages shown by the deck itself are stored as pictures. To change them, ed
 ![Settings page in the dark theme](./img/settings-dark.png)
 
 ### Deck
-![Photo of the deck with six buttons on the display](./img/deck.jpg)
+<img src="./img/deck.jpg" width="50%" alt="Photo of the deck with six buttons on the display"/>
