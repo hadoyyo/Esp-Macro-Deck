@@ -1,0 +1,5 @@
+flask>=3.0,<4
+pillow>=10.3
+pyserial>=3.5,<4
+pystray>=0.19,<0.20
+pywin32>=306

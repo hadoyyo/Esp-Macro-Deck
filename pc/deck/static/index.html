@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="deck-token" content="{{token}}">
+  <title data-t="title">Esp-Macro-Deck settings</title>
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body data-screen="{{screen}}">
+  <svg hidden>
+    <symbol id="i-plus" viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></symbol>
+    <symbol id="i-close" viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15"/></symbol>
+    <symbol id="g-2x2" viewBox="0 0 24 18"><path d="M2 2h9v6H2zM13 2h9v6h-9zM2 10h9v6H2zM13 10h9v6h-9z"/></symbol>
+    <symbol id="g-3x2" viewBox="0 0 24 18"><path d="M1 2h6v6H1zM9 2h6v6H9zM17 2h6v6h-6zM1 10h6v6H1zM9 10h6v6H9zM17 10h6v6h-6z"/></symbol>
+    <symbol id="g-4x3" viewBox="0 0 24 18"><path d="M1 1h4v4H1zM7 1h4v4H7zM13 1h4v4h-4zM19 1h4v4h-4zM1 7h4v4H1zM7 7h4v4H7zM13 7h4v4h-4zM19 7h4v4h-4zM1 13h4v4H1zM7 13h4v4H7zM13 13h4v4h-4zM19 13h4v4h-4z"/></symbol>
+  </svg>
+
+  <header class="top">
+    <h1><img src="/static/icon.svg" alt="" width="28" height="28">Esp-Macro-Deck</h1>
+    <p id="status" class="status" data-state="searching" role="status">Looking for the deck…</p>
+    <div id="notice" class="notice" data-empty="true">
+      <span id="notice-text" role="status"></span>
+      <button id="notice-undo" type="button" data-t="undo" hidden>Undo</button>
+      <button id="notice-close" type="button" class="bare" data-t-label="close_message" aria-label="Close message" hidden><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div class="controls">
+      <select id="language" data-t-label="language" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="pl" lang="pl">Polski</option>
+      </select>
+      <button id="calibrate" type="button" aria-disabled="true" data-t="calibrate">Calibrate touch</button>
+      <button id="save" type="button" class="save" aria-disabled="true">Saved</button>
+    </div>
+  </header>
+
+  <main id="main" inert>
+    <section class="stage" data-t-label="preview" aria-label="Deck preview">
+      <div class="deck-settings">
+        <fieldset class="segmented" id="grids">
+          <legend data-t="grid">Grid</legend>
+          <label><input type="radio" name="grid" value="2x2"><span><svg class="glyph"><use href="#g-2x2"/></svg>2 × 2</span></label>
+          <label><input type="radio" name="grid" value="3x2"><span><svg class="glyph"><use href="#g-3x2"/></svg>3 × 2</span></label>
+          <label><input type="radio" name="grid" value="4x3"><span><svg class="glyph"><use href="#g-4x3"/></svg>4 × 3</span></label>
+        </fieldset>
+        <fieldset class="sleep">
+          <legend data-t="sleep">Turn off the idle screen</legend>
+          <label><input id="sleep-on" type="checkbox"><span data-t="sleep_after">After</span></label>
+          <input id="sleep-minutes" type="number" min="1" max="240" step="1" data-t-label="sleep_minutes" aria-label="Minutes">
+          <span data-t="sleep_unit">min</span>
+        </fieldset>
+      </div>
+
+      <div class="device">
+        <div class="screen">
+          <div id="tiles" class="tiles" role="group" data-t-label="tiles" aria-label="Buttons on this page"></div>
+          <div class="bar">
+            <svg id="bar" aria-hidden="true"></svg>
+            <button id="turn-back" type="button" data-t-label="previous_page" aria-label="Previous deck page"></button>
+            <button id="turn-next" type="button" data-t-label="next_page" aria-label="Next deck page"></button>
+          </div>
+        </div>
+      </div>
+
+      <div id="pages" class="pages" role="group" data-t-label="pages" aria-label="Deck pages"></div>
+      <div id="page-tools" class="row" role="group" data-t-label="chosen_page" aria-label="Selected page">
+        <button id="page-earlier" type="button" data-t="move_earlier">Move earlier</button>
+        <button id="page-later" type="button" data-t="move_later">Move later</button>
+        <button id="page-delete" type="button" class="danger" data-t="delete_page">Delete page</button>
+      </div>
+
+      <p class="help" data-t="hint">Drag a button to another place or onto a page thumbnail. You can also use the keyboard: arrow keys select a button, Ctrl + arrow moves it.</p>
+    </section>
+
+    <form id="form" class="panel" data-t-label="form" aria-label="Button settings" novalidate>
+      <div class="subject">
+        <div>
+          <h2 id="subject-name"></h2>
+          <p id="subject-place" class="help"></p>
+          <button id="try" type="button" data-t="try" hidden>Try it</button>
+          <p id="try-note" class="help" role="status"></p>
+          <p id="try-error" class="error" role="alert"></p>
+        </div>
+      </div>
+
+      <fieldset class="segmented wide" id="kinds" aria-describedby="kind-note">
+        <legend data-t="kind">What it opens</legend>
+        <label><input type="radio" name="kind" value="app"><span data-t="kind_app">App</span></label>
+        <label><input type="radio" name="kind" value="url"><span data-t="kind_url">Website</span></label>
+        <label><input type="radio" name="kind" value="path"><span data-t="kind_path">File or folder</span></label>
+      </fieldset>
+      <p id="kind-note" class="help"></p>
+
+      <div data-kind="app" hidden>
+        <label class="field"><span data-t="app_search">Find an app</span>
+          <input id="app-search" type="search" autocomplete="off" data-t-placeholder="app_example" placeholder="e.g. Claude">
+        </label>
+        <p id="apps-note" class="help" role="status"></p>
+        <ul id="apps" class="apps" data-t-label="apps" aria-label="Installed apps"></ul>
+      </div>
+
+      <div data-kind="url" hidden>
+        <label class="field"><span data-t="url">Web address</span>
+          <input id="url" inputmode="url" autocomplete="off" spellcheck="false" data-t-placeholder="url_example" placeholder="e.g. github.com" maxlength="2000" aria-describedby="url-error">
+        </label>
+        <p id="url-error" class="error" role="alert"></p>
+        <label class="field"><span data-t="browser">Browser</span>
+          <select id="browser"><option value="" data-t="browser_default">Default</option></select>
+        </label>
+      </div>
+
+      <div data-kind="path" hidden>
+        <label class="field"><span data-t="path">Path</span>
+          <input id="path" autocomplete="off" spellcheck="false" placeholder="C:\Users\…" maxlength="1000" aria-describedby="path-error path-help">
+        </label>
+        <p id="path-error" class="error" role="alert"></p>
+        <p id="path-help" class="help" data-t="path_help">In File Explorer, right-click the file and choose “Copy as path”.</p>
+        <label class="field"><span data-t="args">Arguments (optional)</span>
+          <input id="args" autocomplete="off" spellcheck="false" maxlength="1000">
+        </label>
+      </div>
+
+      <div id="look" hidden>
+        <label class="field"><span data-t="name">Name on the deck</span>
+          <input id="name" autocomplete="off" maxlength="60" aria-describedby="name-note">
+        </label>
+        <p id="name-note" class="help"></p>
+
+        <fieldset class="colors" id="colors">
+          <legend data-t="color">Background colour</legend>
+          <label class="other"><span data-t="color_other">Other</span> <input id="color" type="color"></label>
+        </fieldset>
+
+        <div class="field" role="group" aria-labelledby="icon-label">
+          <span id="icon-label" data-t="icon">Icon</span>
+          <div class="row">
+            <button id="icon-auto" type="button"></button>
+            <button id="icon-upload" type="button" data-t="icon_upload">Upload a picture</button>
+            <button id="icon-remove" type="button" class="danger" data-t="icon_remove">Remove</button>
+            <input id="icon-file" type="file" accept=".png,.jpg,.jpeg,.webp,.ico" hidden>
+          </div>
+        </div>
+        <p id="icon-error" class="error" role="alert"></p>
+
+        <div id="move" class="field">
+          <label for="move-page" data-t="move">Move to page</label>
+          <div class="row">
+            <select id="move-page"></select>
+            <button id="move-go" type="button" data-t="move_go">Move</button>
+          </div>
+        </div>
+
+        <button id="remove" type="button" class="danger" data-t="delete_button">Delete button</button>
+      </div>
+    </form>
+  </main>
+
+  <script src="/static/app.js" type="module"></script>
+</body>
+</html>
