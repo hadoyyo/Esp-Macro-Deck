@@ -179,6 +179,10 @@ After that the deck shows **No connection to the computer**. This is correct, be
 
 ### Menu next to the clock
 
+<img src="./img/tray.png" alt="Esp-Macro-Deck icon next to the Windows clock with the text: connected"/>
+
+Click the icon to open the settings page, or right-click it to open the menu. Point at it to see whether the deck is connected.
+
 | Option | Action |
 |---|---|
 | Settings | opens the settings page |
